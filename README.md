@@ -1,654 +1,254 @@
 
+# Horizon
 
-\# Horizon — Smart Weather and Activity Planning System
+### Smart Weather and Activity Planning System
 
+A full-stack Android application designed to provide
+location-specific weather forecasts and recommend suitable
+time slots for outdoor activities through a rule-based
+weather recommendation engine.
 
+**Beyond the forecast.**
 
-\*\*Beyond the forecast.\*\*
+## Core Features
 
+- **Current Weather:** Current temperature, feels-like temperature,
+  humidity, atmospheric pressure, wind speed and rain probability.
+- **Weather Forecast:** Five-day forecasts, three-hour temperature
+  visualization and upcoming temperature ranges.
+- **City Search:** Search cities and retrieve location-specific
+  weather information using the OpenWeather Geocoding API.
+- **Activity Planning:** Recommend suitable time slots for outdoor
+  activities based on temperature, rain probability and wind speed.
+- **Weather Insights:** Weather-based tips, day/night illustrations
+  and recommendation explanations.
 
+## Application Screenshots
 
-!\[Flutter](https://img.shields.io/badge/Flutter-02569B?logo=flutter\&logoColor=white)
+| **Today** | **Forecast** | **Activity Planner** |
+| :---: | :---: | :---: |
+| <img src="screenshots/today.png" width="250"> | <img src="screenshots/forecast.png" width="250"> | <img src="screenshots/planner.png" width="250"> |
 
-!\[Dart](https://img.shields.io/badge/Dart-0175C2?logo=dart\&logoColor=white)
+## Technology Stack
 
-!\[Python](https://img.shields.io/badge/Python-3776AB?logo=python\&logoColor=white)
-
-!\[FastAPI](https://img.shields.io/badge/FastAPI-009688?logo=fastapi\&logoColor=white)
-
-
-
-\## Overview
-
-
-
-Horizon is a full-stack weather and activity planning
-
-application built using Flutter and FastAPI.
-
-
-
-Beyond displaying weather forecasts, Horizon helps users
-
-plan outdoor activities by recommending suitable time
-
-slots based on temperature, rain probability and wind speed.
-
-
-
-The application integrates the OpenWeather API with a
-
-custom rule-based recommendation engine to transform
-
-weather data into practical insights.
-
-
-
-\## Screenshots
-
-
-
-<p align="center">
-
-&#x20; <img src="screenshots/today.png" width="30%" />
-
-&#x20; <img src="screenshots/forecast.png" width="30%" />
-
-&#x20; <img src="screenshots/planner.png" width="30%" />
-
-</p>
-
-
-
-<p align="center">
-
-&#x20; Today \&nbsp; | \&nbsp; Forecast \&nbsp; | \&nbsp; Activity Planner
-
-</p>
-
-
-
-\## Features
-
-
-
-\### Current Weather
-
-
-
-\- Current temperature and feels-like temperature
-
-\- Upcoming 24-hour temperature range
-
-\- Humidity, atmospheric pressure and wind speed
-
-\- Rain probability
-
-\- Day and night weather illustrations
-
-\- Weather-based tips
-
-
-
-\### Weather Forecast
-
-
-
-\- Five-day weather forecast
-
-\- Three-hour temperature visualization
-
-\- Forecast temperature ranges
-
-\- Weather conditions and rain probability
-
-
-
-\### City Search
-
-
-
-\- Search cities using the OpenWeather Geocoding API
-
-\- Location-specific weather forecasts
-
-\- City-local date and time handling
-
-
-
-\### Smart Activity Planner
-
-
-
-Recommends suitable time slots for:
-
-
-
-\- Walking
-
-\- Cycling
-
-\- Outdoor study
-
-\- Drying clothes
-
-\- College commute
-
-
-
-Each recommendation includes:
-
-
-
-\- Suitability score out of 100
-
-\- Recommended time slot
-
-\- Temperature
-
-\- Rain probability
-
-\- Wind speed
-
-\- Explanation of the recommendation
-
-\- Alternative time slots
-
-
-
-\## Technology Stack
-
-
-
-| Layer | Technology |
-
-|-------|------------|
-
+| **Layer** | **Technology** |
+| --- | --- |
 | Frontend | Flutter, Dart |
-
-| Backend | Python, FastAPI |
-
 | State Management | setState, FutureBuilder |
-
-| Networking | HTTP, HTTPX |
-
+| Backend | Python, FastAPI |
 | Data Validation | Pydantic |
-
 | Weather Provider | OpenWeather API |
-
+| Frontend Networking | HTTP |
+| Backend Networking | HTTPX |
+| API Documentation | Swagger UI |
 | API Architecture | REST API |
-
 | Version Control | Git, GitHub |
 
-
-
-\## System Architecture
-
-
+## System Architecture
 
 ```mermaid
-
 flowchart TD
+    A[Flutter Android Application]
+    B[FastAPI Backend]
+    C[Weather Service]
+    D[OpenWeather API]
+    E[Weather Data Processing]
+    F[Activity Recommendation Engine]
 
-&#x20;   A\[Flutter Application] <-->|REST API / JSON| B\[FastAPI Backend]
-
-&#x20;   B <-->|HTTP Requests| C\[OpenWeather API]
-
-&#x20;   B --> D\[Weather Data Processing]
-
-&#x20;   D --> E\[Activity Recommendation Engine]
-
-&#x20;   E --> B
-
+    A <-->|REST API / JSON| B
+    B --> C
+    C <-->|HTTP Requests| D
+    C --> E
+    E --> F
+    E --> B
+    F --> B
 ```
 
+The Flutter frontend communicates with the FastAPI backend
+through REST APIs. The backend retrieves and processes weather
+data, generates activity recommendations and returns structured
+JSON responses to the application.
 
+## Activity Recommendation Engine
 
-The Flutter frontend communicates with the FastAPI
+Horizon uses a deterministic, rule-based weighted scoring
+algorithm to evaluate upcoming weather conditions.
 
-backend through REST endpoints.
+### Supported Activities
 
+| **Activity** | **Primary Considerations** |
+| --- | --- |
+| Walking | Comfortable temperature and low rain probability |
+| Cycling | Low wind speed and low rain probability |
+| Outdoor Study | Comfortable temperature and suitable daylight hours |
+| Drying Clothes | Warm temperature and low rain probability |
+| College Commute | Low rain probability and preferred commute hours |
 
-
-The backend retrieves current weather and forecast
-
-data from OpenWeather, processes the response and
-
-generates activity recommendations.
-
-
-
-The API key is stored on the backend rather than
-
-embedded in the mobile application.
-
-
-
-\## Recommendation Algorithm
-
-
-
-Horizon uses a rule-based weighted scoring algorithm
-
-to evaluate upcoming forecast periods.
-
-
-
-The algorithm considers:
-
-
-
-\- Rain probability
-
-\- Temperature suitability
-
-\- Wind speed
-
-\- Activity-specific preferred hours
-
-
-
-The general scoring formula is:
-
-
+### Scoring Algorithm
 
 ```text
-
-Score = 100
-
-&#x20;       - Rain Penalty
-
-&#x20;       - Temperature Penalty
-
-&#x20;       - Wind Penalty
-
+Suitability Score = 100
+                  - Rain Penalty
+                  - Temperature Penalty
+                  - Wind Penalty
 ```
 
+Each activity uses different preferred temperatures,
+penalty weights and preferred time ranges.
 
+The resulting scores are restricted to a range of 0–100,
+and forecast periods are ranked according to their
+suitability.
 
-Different activities use different preferred
+### Recommendation Workflow
 
-temperatures and penalty weights.
+```mermaid
+flowchart TD
+    A[Upcoming Weather Forecasts]
+    B[Filter Activity-Specific Time Slots]
+    C[Evaluate Rain Temperature and Wind]
+    D[Calculate Suitability Scores]
+    E[Rank Forecast Periods]
+    F[Best Match and Alternative Time Slots]
 
+    A --> B
+    B --> C
+    C --> D
+    D --> E
+    E --> F
+```
 
+Each recommendation includes a suitability score,
+recommended time, weather conditions, an explanation
+and alternative time slots.
 
-Scores are restricted to the range of 0 to 100.
+## API Endpoints
 
+| **Method** | **Endpoint** | **Description** |
+| --- | --- | --- |
+| GET | `/search` | Search cities |
+| GET | `/weather` | Retrieve weather forecasts and activity recommendations |
+| GET | `/docs` | Interactive API documentation |
 
-
-Forecast periods are ranked according to their
-
-suitability scores, and the highest-ranked periods
-
-are presented as recommendations.
-
-
-
-This is a deterministic recommendation system,
-
-not a machine learning model.
-
-
-
-\## Project Structure
-
-
+## Project Structure
 
 ```text
-
-horizon-weather/
-
+horizon/
 ├── frontend/
-
 │   ├── lib/
-
 │   ├── android/
-
 │   ├── ios/
-
 │   ├── pubspec.yaml
-
 │   └── pubspec.lock
-
 │
-
 ├── backend/
-
 │   ├── main.py
-
-│   ├── weather\_service.py
-
+│   ├── weather_service.py
 │   ├── recommendations.py
-
 │   ├── schemas.py
-
 │   ├── requirements.txt
-
 │   ├── .env.example
-
 │   └── tests/
-
 │
-
 ├── screenshots/
-
 │   ├── today.png
-
 │   ├── forecast.png
-
 │   └── planner.png
-
 │
-
 ├── .gitignore
-
 └── README.md
-
 ```
 
+## Installation
 
-
-\## Getting Started
-
-
-
-\### Prerequisites
-
-
-
-\- Flutter SDK
-
-\- Python 3.10 or above
-
-\- Android Studio or Android emulator
-
-\- OpenWeather API key
-
-\- Git
-
-
-
-\### 1. Clone the Repository
-
-
+Clone the repository:
 
 ```bash
-
 git clone https://github.com/S-K-R-09/horizon.git
+cd horizon
+```
 
-cd horizon```
-
-
-
-\### 2. Backend Setup
-
-
+### Backend
 
 Navigate to the backend directory:
 
-
-
 ```bash
-
 cd backend
-
-```
-
-
-
-Create a virtual environment:
-
-
-
-```bash
-
 python -m venv .venv
-
 ```
 
-
-
-Activate the virtual environment on Windows PowerShell:
-
-
+Activate the virtual environment using Windows PowerShell:
 
 ```powershell
-
-.\\.venv\\Scripts\\Activate.ps1
-
+.\.venv\Scripts\Activate.ps1
 ```
-
-
 
 Install the required dependencies:
 
-
-
 ```bash
-
 pip install -r requirements.txt
-
 ```
 
-
-
-Create a `.env` file using `.env.example` as a template.
-
-
+Create a `.env` file using `.env.example` as a template
+and configure your OpenWeather API key.
 
 ```env
-
-OPENWEATHER\_API\_KEY=your\_api\_key\_here
-
+OPENWEATHER_API_KEY=your_api_key_here
 ```
-
-
 
 Start the FastAPI server:
 
-
-
 ```bash
-
 python -m uvicorn main:app --reload
-
 ```
 
-
-
-The backend runs at:
-
-
-
-```text
-
-http://127.0.0.1:8000
-
-```
-
-
-
-Interactive API documentation:
-
-
-
-```text
+API documentation:
 
 http://127.0.0.1:8000/docs
 
-```
+### Frontend
 
-
-
-\### 3. Frontend Setup
-
-
-
-Open another terminal from the project root:
-
-
+Open a separate terminal from the project root:
 
 ```bash
-
 cd frontend
-
 flutter pub get
-
+flutter devices
 flutter run
-
 ```
 
-
-
-The default backend URL for the Android emulator is:
-
-
+The default API base URL for Android emulator testing is:
 
 ```text
-
 http://10.0.2.2:8000
-
 ```
 
-
-
-For a physical device, use the computer's LAN IP
-
-address and ensure both devices are connected to
-
-the same network.
-
-
-
-Start the backend with:
-
-
-
-```bash
-
-python -m uvicorn main:app --host 0.0.0.0 --port 8000
-
-```
-
-
-
-Run Flutter with:
-
-
-
-```bash
-
-flutter run --dart-define=API\_BASE\_URL=http://YOUR\_LAN\_IP:8000
-
-```
-
-
-
-\## API Endpoints
-
-
-
-| Method | Endpoint | Description |
-
-|--------|----------|-------------|
-
-| GET | /search?city=Mysuru | Search for cities |
-
-| GET | /weather?city=Mysuru,IN | Retrieve weather and recommendations |
-
-| GET | /weather?lat=12.30\&lon=76.65 | Retrieve weather using coordinates |
-
-| GET | /docs | Interactive API documentation |
-
-
-
-\## Error Handling
-
-
-
-The application handles:
-
-
-
-\- Invalid city searches
-
-\- Network connectivity failures
-
-\- Request timeouts
-
-\- Weather provider errors
-
-\- API rate limits
-
-\- Missing API key configuration
-
-\- Invalid weather provider responses
-
-
-
-\## Security
-
-
-
-\- API keys are stored in backend environment variables.
-
-\- Sensitive configuration files are excluded from Git.
-
-\- The frontend communicates with the FastAPI backend.
-
-\- Pydantic models validate structured API responses.
-
-
-
-\## Limitations
-
-
-
-\- Weather accuracy depends on the external weather provider.
-
-\- Forecasts are available in three-hour intervals.
-
-\- Daily temperature ranges are based on available
-
-&#x20; forecast samples.
-
-\- Activity recommendations are estimates and do not
-
-&#x20; guarantee suitable or safe outdoor conditions.
-
-\- Internet connectivity is required.
-
-
-
-\## Author
-
-
-
-\*\*Sai Krishna Reddy\*\*
-
-
-
-\## Acknowledgements
-
-
-
-\- Flutter
-
-\- FastAPI
-
-\- OpenWeather
-
-\- Python
-
-\- Dart
-
-
-
-\---
-
-
-
-\*\*Horizon — Beyond the forecast.\*\*
-
-
-
+## Security and Error Handling
+
+- Environment-based API key configuration.
+- Backend-side weather API integration.
+- Sensitive configuration excluded from version control.
+- Pydantic-based data validation.
+- Network timeout and connectivity error handling.
+- External API error and rate-limit response handling.
+- Asynchronous weather data retrieval.
+
+## Limitations
+
+- Weather accuracy depends on the OpenWeather API.
+- Forecasts are provided in three-hour intervals.
+- Activity recommendations are estimates based on weather
+  conditions and do not guarantee outdoor safety.
+- Internet connectivity is required.
+
+## Development Status
+
+- Flutter frontend and FastAPI backend integration completed.
+- Current weather and five-day forecast implemented.
+- City search and location-specific forecasts implemented.
+- Rule-based activity recommendation engine implemented.
+- Android emulator execution verified.
+
+---
+
+Developed as a full-stack software engineering project.
